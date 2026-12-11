@@ -270,3 +270,28 @@ h2 {
 .handover-card { margin: .75rem 0; padding: .85rem; border: 1px solid var(--border, #d8e0e5); border-radius: .5rem; }
 .handover-card h3, .handover-card h4 { margin-block: 0 .5rem; }
 .handover-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ===== MathML 读阅件：真实 MathML 节点的排版 ===== */
+.notice-text { color: #166534; font-size: 12px; font-weight: 600; }
+.mathml-render {
+  background: #fff;
+  border: 1px solid var(--border, #cfdbd5);
+  border-radius: 8px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mathml-render.compact { padding: 10px 12px; min-height: 48px; }
+.mathml-render math {
+  font-size: clamp(18px, 2.4vw, 26px);
+  color: #192e27;
+  line-height: 1.6;
+}
+.mathml-render.compact math { font-size: 18px; }
+.mathml-render mn { font-family: "IBM Plex Mono", "STIX Two Math", "Cambria Math", monospace; font-weight: 700; }
+.mathml-render mo { padding: 0 2px; }
+.mathml-render .mathml-error,
+.mathml-render [data-mathml-error] { color: #b42318; font-size: 12px; }

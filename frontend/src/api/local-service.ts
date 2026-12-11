@@ -31,7 +31,7 @@ export function createEntry(key: string, values: Record<string, string>): Action
   const id = Math.max(0, ...rows.map((row) => Number(row.id) || 0)) + 1
   const entry: EntryRow = { id, ...Object.fromEntries(meta.fields.map((field) => [field, values[field]?.trim() ?? ''])), status: meta.statuses[0], pending: true, abnormal: false }
   saveRows(key, [...rows, entry])
-  return { ok: true, message: `${meta.entity}已登记` }
+  return { ok: true, message: `${meta.entity}已登记`, id }
 }
 
 export function runAction(key: string, id: number, action: string): ActionResult {
